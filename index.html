@@ -33,7 +33,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdro
 .hero{background:radial-gradient(circle at 12% 15%,#d8f2eb 0,transparent 27%),linear-gradient(135deg,#f7faf8 0%,#f4f7f5 55%,#edf5f1 100%);padding:76px 0 68px;overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:52px;align-items:center}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;background:#e2f3ed;color:var(--brand-dark);padding:7px 13px;border-radius:30px;font-size:13px;font-weight:700}
-.eyebrow i{width:7px;height:7px;background:var(--gold);border-radius:50%}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--gold)}
 h1{font-size:clamp(37px,5vw,60px);line-height:1.22;letter-spacing:-1.8px;margin:20px 0 16px}
 h1 span{color:var(--brand)}
 .hero-copy{font-size:17px;color:#5d707c;max-width:570px;margin:0 0 27px}
@@ -74,7 +74,7 @@ h2{font-size:clamp(26px,3vw,37px);line-height:1.3;margin:7px 0 8px;letter-spacin
 .filter.active,.filter:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .service-card{background:#fff;border:1px solid #e9e9e3;border-radius:20px;padding:20px;transition:.2s}
-.service-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.service-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px #183b3010}
 .card-top{display:flex;align-items:center;gap:12px}
 .card-top .avatar{width:48px;height:48px}
 .card-top strong{display:block;font-size:14px}
@@ -96,7 +96,7 @@ h2{font-size:clamp(26px,3vw,37px);line-height:1.3;margin:7px 0 8px;letter-spacin
 .step{padding:25px;border:1px solid var(--line);border-radius:19px;background:#fff}
 .step-num{width:38px;height:38px;border-radius:12px;background:var(--mint);color:var(--brand);display:grid;place-items:center;font-weight:900}
 .step h3{font-size:16px;margin:16px 0 7px}
-.step p{font-size:12px;color:var(--muted);margin:0}
+.step p{color:var(--muted);font-size:12px;margin:0}
 .plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .plan{border:1px solid var(--line);border-radius:20px;padding:24px;position:relative}
 .plan.featured{border:2px solid var(--brand);box-shadow:var(--shadow)}
@@ -145,8 +145,20 @@ footer a:hover{color:#fff}
 .auth-msg{font-size:12px;margin:12px 0 0;color:var(--muted);line-height:1.8}
 .auth-msg.error{color:#9a3b3b}
 .auth-msg.ok{color:var(--brand-dark)}
-@media(max-width:900px){.nav-links{gap:15px}.hero-grid{gap:25px}.category-grid{grid-template-columns:repeat(3,1fr)}.service-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:680px){.container{width:min(100% - 28px,560px)}.nav{height:68px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:68px;right:0;left:0;background:#fff;border-bottom:1px solid var(--line);padding:18px 22px;flex-direction:column;align-items:stretch;gap:15px}.nav-links.open{display:flex}.nav-actions .btn{padding:9px 12px;font-size:12px}.hero{padding:50px 0 44px}.hero-grid{grid-template-columns:1fr}.hero-art{min-height:340px}.art-card{padding:18px}section{padding:58px 0}.section-head{align-items:start;flex-direction:column;gap:10px}.category-grid{grid-template-columns:repeat(2,1fr);gap:10px}.service-grid,.steps,.plan-grid{grid-template-columns:1fr}.freelance-panel{grid-template-columns:1fr;padding:26px 20px}.cta-box{padding:25px;align-items:flex-start;flex-direction:column}.footer-grid{grid-template-columns:1fr 1fr}.user-chip .user-name{max-width:90px}}
+@media(max-width:900px){
+.nav-links{gap:15px}.hero-grid{gap:25px}.category-grid{grid-template-columns:repeat(3,1fr)}.service-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:680px){
+.container{width:min(100% - 28px,560px)}.nav{height:68px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:68px;right:0;left:0;background:#fff;border-bottom:1px solid var(--line);padding:18px 22px;flex-direction:column;align-items:stretch;gap:15px}.nav-links.open{display:flex}.nav-actions .btn{padding:9px 12px;font-size:12px}.hero{padding:50px 0 44px}.hero-grid{grid-template-columns:1fr}.hero-art{min-height:340px}.art-card{padding:18px}
+section{padding:58px 0}
+.section-head{align-items:start;flex-direction:column;gap:10px}
+.category-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+.service-grid,.steps,.plan-grid{grid-template-columns:1fr}
+.freelance-panel{grid-template-columns:1fr;padding:26px 20px}
+.cta-box{padding:25px;align-items:flex-start;flex-direction:column}
+.footer-grid{grid-template-columns:1fr 1fr}
+.user-chip .user-name{max-width:90px}
+}
 &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
@@ -155,10 +167,19 @@ footer a:hover{color:#fff}
 &lt;div class="container nav"&gt;
 &lt;a class="logo" href="#home"&gt;&lt;span class="logo-mark"&gt;ح&lt;/span&gt;&lt;span&gt;حِرفة&lt;small&gt;خدمات ومهارات وفرص&lt;/small&gt;&lt;/span&gt;&lt;/a&gt;
 &lt;button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة"&gt;☰&lt;/button&gt;
-&lt;nav class="nav-links" id="navLinks"&gt;&lt;a href="#categories"&gt;التخصصات&lt;/a&gt;&lt;a href="#services"&gt;الخدمات&lt;/a&gt;&lt;a href="#freelance"&gt;الفريلانس&lt;/a&gt;&lt;a href="#how"&gt;كيفاش تخدم؟&lt;/a&gt;&lt;a href="#plans"&gt;الاشتراكات&lt;/a&gt;&lt;/nav&gt;
+&lt;nav class="nav-links" id="navLinks"&gt;
+&lt;a href="#categories"&gt;التخصصات&lt;/a&gt;
+&lt;a href="#services"&gt;الخدمات&lt;/a&gt;
+&lt;a href="#freelance"&gt;الفريلانس&lt;/a&gt;
+&lt;a href="#how"&gt;كيفاش تخدم؟&lt;/a&gt;
+&lt;a href="#plans"&gt;الاشتراكات&lt;/a&gt;
+&lt;/nav&gt;
 &lt;div class="nav-actions"&gt;
 &lt;button class="btn btn-outline" id="authOpenBtn" type="button"&gt;دخول / تسجيل&lt;/button&gt;
-&lt;div class="user-chip" id="userChip" hidden&gt;&lt;span class="user-name" id="userName"&gt;&lt;/span&gt;&lt;button class="btn btn-light" id="signOutBtn" type="button"&gt;خروج&lt;/button&gt;&lt;/div&gt;
+&lt;div class="user-chip" id="userChip" hidden&gt;
+&lt;span class="user-name" id="userName"&gt;&lt;/span&gt;
+&lt;button class="btn btn-light" id="signOutBtn" type="button"&gt;خروج&lt;/button&gt;
+&lt;/div&gt;
 &lt;a class="btn btn-primary" href="#join"&gt;انضمّ لحِرفة &lt;span&gt;←&lt;/span&gt;&lt;/a&gt;
 &lt;/div&gt;
 &lt;/div&gt;
@@ -168,7 +189,8 @@ footer a:hover{color:#fff}
 &lt;div class="container hero-grid"&gt;
 &lt;div&gt;
 &lt;div class="eyebrow"&gt;&lt;i&gt;&lt;/i&gt; مهارتك تستحقّ فرصة&lt;/div&gt;
-&lt;h1&gt;الخدمة المناسبة،&lt;br&gt;&lt;span&gt;والشخص المناسب.&lt;/span&gt;&lt;/h1&gt;
+&lt;h1&gt;الخدمة المناسبة،&lt;br&gt;
+&lt;span&gt;الشخص المناسب.&lt;/span&gt;&lt;/h1&gt;
 &lt;p class="hero-copy"&gt;حِرفة تجمع أصحاب المهن والحرفيين والمستقلين مع الناس اللي تبحث على خدمة أو مهارة. اكتشف خدمات، اعرض خبرتك، أو ابدأ مشروعك القادم.&lt;/p&gt;
 &lt;div class="hero-actions"&gt;&lt;a class="btn btn-primary" href="#services"&gt;اكتشف الخدمات &lt;span&gt;←&lt;/span&gt;&lt;/a&gt;&lt;a class="btn btn-light" href="#freelance"&gt;استكشف فرص الفريلانس&lt;/a&gt;&lt;/div&gt;
 &lt;div class="trust-row"&gt;&lt;span&gt;&lt;b&gt;✓&lt;/b&gt; اختصاصات متنوعة&lt;/span&gt;&lt;span&gt;&lt;b&gt;✓&lt;/b&gt; تواصل مباشر&lt;/span&gt;&lt;span&gt;&lt;b&gt;✓&lt;/b&gt; فرص للمستقلين&lt;/span&gt;&lt;/div&gt;
@@ -205,8 +227,10 @@ footer a:hover{color:#fff}
 &lt;section id="freelance"&gt;
 &lt;div class="container"&gt;
 &lt;div class="freelance-panel"&gt;
-&lt;div&gt;&lt;div class="section-kicker" style="color:#8bd6c4"&gt;مساحة العمل المستقل&lt;/div&gt;&lt;h2&gt;عندك مشروع؟&lt;br&gt;لقاله المهارة المناسبة.&lt;/h2&gt;&lt;p&gt;قسم مستقل للمشاريع والمهام: الحريف يشرح المطلوب، والمستقلون يقدّموا عروضهم وخبراتهم.&lt;/p&gt;&lt;a class="btn btn-primary" href="#join"&gt;اكتشف الفريلانس ←&lt;/a&gt;&lt;/div&gt;
-&lt;div class="freelance-list"&gt;&lt;div class="project-row"&gt;&lt;div&gt;&lt;strong&gt;قسم المشاريع المستقلة&lt;/strong&gt;&lt;small&gt;لا توجد مشاريع منشورة حالياً&lt;/small&gt;&lt;/div&gt;&lt;span class="tag"&gt;قيد التطوير&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div&gt;&lt;div class="section-kicker" style="color:#8bd6c4"&gt;مساحة العمل المستقل&lt;/div&gt;&lt;h2&gt;عندك مشروع؟&lt;br&gt;
+لقاله المهارة المناسبة.&lt;/h2&gt;&lt;p&gt;قسم مستقل للمشاريع والمهام: الحريف يشرح المطلوب، والمستقلون يقدّموا عروضهم وخبراتهم.&lt;/p&gt;&lt;a class="btn btn-primary" href="#join"&gt;اكتشف الفريلانس ←&lt;/a&gt;&lt;/div&gt;
+&lt;div class="freelance-list"&gt;&lt;div class="project-row"&gt;&lt;div&gt;&lt;strong&gt;قسم المشاريع المستقلة&lt;/strong&gt;&lt;small&gt;لا توجد مشاريع منشورة حالياً&lt;/small&gt;&lt;/div&gt;&lt;span class="tag"&gt;قيد التطوير&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/section&gt;
@@ -241,8 +265,14 @@ footer a:hover{color:#fff}
 &lt;div class="tabs"&gt;&lt;button class="tab active" data-mode="signin" type="button"&gt;دخول&lt;/button&gt;&lt;button class="tab" data-mode="signup" type="button"&gt;حساب جديد&lt;/button&gt;&lt;/div&gt;
 &lt;form id="authForm" novalidate&gt;
 &lt;label class="field" id="nameField" hidden&gt;الاسم الكامل&lt;input id="authName" type="text" autocomplete="name" placeholder="اسمك الكامل"&gt;&lt;/label&gt;
-&lt;label class="field"&gt;البريد الإلكتروني&lt;input id="authEmail" type="email" autocomplete="email" required placeholder="name@example.com"&gt;&lt;/label&gt;
-&lt;label class="field"&gt;كلمة السر&lt;input id="authPassword" type="password" autocomplete="current-password" required placeholder="••••••••"&gt;&lt;/label&gt;
+&lt;label class="field"&gt;
+البريد الإلكتروني&lt;input id="authEmail" type="email" autocomplete="email" required placeholder="name@example.com"&gt;
+&lt;/label&gt;
+&lt;label class="field"&gt;
+كلمة السر&lt;input id="authPassword" type="password" autocomplete="current-password" required placeholder="••••••••"&gt;
+&lt;/label&gt;
+&lt;label class="field" id="otpField" hidden&gt;رمز التثبت&lt;input id="authOtp" type="text" autocomplete="one-time-code" inputmode="numeric" placeholder="أدخل رمز التثبت المرسل إلى بريدك"&gt;&lt;/label&gt;
+&lt;button class="btn btn-light" id="resendOtpBtn" type="button" hidden&gt;إعادة إرسال رمز التثبت&lt;/button&gt;
 &lt;button class="btn btn-primary" id="authSubmit" type="submit"&gt;دخول&lt;/button&gt;
 &lt;p class="auth-msg" id="authMsg" role="status" aria-live="polite"&gt;المصادقة عبر Neon Managed Better Auth.&lt;/p&gt;
 &lt;/form&gt;
@@ -263,7 +293,7 @@ const AUTH_BASE_URL = "https://ep-withered-truth-bhnma4h1.neonauth.c-10.eu-centr
 const DATA_API_URL = "https://ep-withered-truth-bhnma4h1.apirest.c-10.eu-central-1.aws.neon.tech/herfa/rest/v1";
 const CORS_HINT = "تحقّق من إعداد CORS في Neon: النطاق المسموح حالياً هو https://herfa-pro-tn.vercel.app فقط.";
 const $ = (id) =&gt; document.getElementById(id);
-const esc = (v) =&gt; String(v ?? "").replace(/[&amp;&lt;&gt;"']/g, (c) =&gt; ({ "&amp;": "&amp;amp;", "&lt;": "&amp;lt;", "&gt;": "&amp;gt;", '"': "&amp;quot;", "'": "&amp;#39;" }[c]));
+const esc = (v) =&gt; String(v ?? "").replace(/[&amp;lt;&gt;"']/g, (c) =&gt; ({ "&amp;": "&amp;amp;", "&amp;lt;": "&amp;lt;", "&amp;gt;": "&amp;gt;", '"': "&amp;quot;", "'": "&amp;#39;" }[c]));
 
 const menuToggle = $("menuToggle");
 const navLinks = $("navLinks");
@@ -274,7 +304,7 @@ let authClient = null;
 let authLoadError = "";
 try {
   const neonAuth = await import("https://esm.sh/@neon/auth@0.9.0");
-  authClient = neonAuth.createAuthClient(AUTH_BASE_URL, { allowAnonymous: true });
+  authClient = neonAuth.createAuthClient(AUTH_BASE_URL);
 } catch (error) {
   authLoadError = "تعذّر تحميل مكتبة المصادقة @neon/auth من CDN؛ الدخول وتسجيل الحساب غير متاحَين حالياً.";
   console.error(error);
@@ -395,7 +425,21 @@ function renderServices() {
   grid.hidden = false;
   grid.innerHTML = list.map((item) =&gt; {
     const place = [item.city, item.governorate].filter(Boolean).join(" — ") || "غير محدّد";
-    return `&lt;article class="service-card"&gt;&lt;div class="card-top"&gt;&lt;div class="avatar"&gt;${esc(String(item.provider_name || "ح").trim().charAt(0))}&lt;/div&gt;&lt;div&gt;&lt;strong&gt;${esc(item.provider_name || "مزوّد خدمة")}&lt;/strong&gt;&lt;small&gt;${esc(item.category_name || item.category_slug || "خدمة")}&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;&lt;h3&gt;${esc(item.title)}&lt;/h3&gt;&lt;p&gt;${esc(item.description || "لا يوجد وصف مضاف لهذه الخدمة.")}&lt;/p&gt;&lt;div class="card-meta"&gt;&lt;span&gt;📍 ${esc(place)}&lt;/span&gt;&lt;b&gt;${esc(priceLabel(item))}&lt;/b&gt;&lt;/div&gt;&lt;/article&gt;`;
+    return `&lt;article class="service-card"&gt;
+  &lt;div class="card-top"&gt;
+    &lt;div class="avatar"&gt;${esc(String(item.provider_name || "ح").trim().charAt(0))}&lt;/div&gt;
+    &lt;div&gt;
+      &lt;strong&gt;${esc(item.provider_name || "مزوّد خدمة")}&lt;/strong&gt;
+      &lt;small&gt;${esc(item.category_name || item.category_slug || "خدمة")}&lt;/small&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;h3&gt;${esc(item.title)}&lt;/h3&gt;
+  &lt;p&gt;${esc(item.description || "لا يوجد وصف مضاف لهذه الخدمة.")}&lt;/p&gt;
+  &lt;div class="card-meta"&gt;
+    &lt;span&gt;📍 ${esc(place)}&lt;/span&gt;
+    &lt;b&gt;${esc(priceLabel(item))}&lt;/b&gt;
+  &lt;/div&gt;
+&lt;/article&gt;`;
   }).join("");
 }
 function renderHero() {
@@ -417,7 +461,14 @@ function renderHero() {
   }
   status.textContent = "● مباشر من Neon";
   count.textContent = services.length + " خدمة منشورة";
-  list.innerHTML = top.map((item) =&gt; `&lt;div class="live-row"&gt;&lt;div class="avatar"&gt;${esc(String(item.provider_name || "ح").trim().charAt(0))}&lt;/div&gt;&lt;div&gt;&lt;strong&gt;${esc(item.title)}&lt;/strong&gt;&lt;small&gt;${esc(item.provider_name || "مزوّد خدمة")}&lt;/small&gt;&lt;/div&gt;&lt;span class="price-pill"&gt;${esc(priceLabel(item))}&lt;/span&gt;&lt;/div&gt;`).join("");
+  list.innerHTML = top.map((item) =&gt; `&lt;div class="live-row"&gt;
+    &lt;div class="avatar"&gt;${esc(String(item.provider_name || "ح").trim().charAt(0))}&lt;/div&gt;
+    &lt;div&gt;
+      &lt;strong&gt;${esc(item.title)}&lt;/strong&gt;
+      &lt;small&gt;${esc(item.provider_name || "مزوّد خدمة")}&lt;/small&gt;
+    &lt;/div&gt;
+    &lt;span class="price-pill"&gt;${esc(priceLabel(item))}&lt;/span&gt;
+  &lt;/div&gt;`).join("");
 }
 async function loadAll() {
   categoriesError = "";
@@ -435,8 +486,14 @@ async function loadAll() {
 }
 
 const searchInput = $("serviceSearch");
-searchInput.addEventListener("input", () =&gt; { searchQuery = searchInput.value.trim(); renderServices(); });
-$("searchButton").addEventListener("click", () =&gt; { searchQuery = searchInput.value.trim(); renderServices(); });
+searchInput.addEventListener("input", () =&gt; {
+  searchQuery = searchInput.value.trim();
+  renderServices();
+});
+$("searchButton").addEventListener("click", () =&gt; {
+  searchQuery = searchInput.value.trim();
+  renderServices();
+});
 document.addEventListener("click", (event) =&gt; {
   const link = event.target.closest("[data-category-link]");
   if (!link) return;
@@ -449,13 +506,36 @@ const authModal = $("authModal");
 const authForm = $("authForm");
 const authMsg = $("authMsg");
 let authMode = "signin";
+let authStep = "credentials";
+let pendingSignup = null;
 function setAuthMessage(message, kind) {
   authMsg.textContent = message;
   authMsg.className = "auth-msg" + (kind ? " " + kind : "");
 }
+function showOtpStep() {
+  authStep = "otp";
+  $("otpField").hidden = false;
+  $("resendOtpBtn").hidden = false;
+  $("nameField").hidden = true;
+  $("authPassword").parentElement.hidden = true;
+  $("authEmail").parentElement.hidden = true;
+  $("authSubmit").textContent = "تحقق";
+  $("authOtp").value = "";
+  $("authOtp").focus();
+}
+function hideOtpStep() {
+  authStep = "credentials";
+  $("otpField").hidden = true;
+  $("resendOtpBtn").hidden = true;
+  $("authPassword").parentElement.hidden = false;
+  $("authEmail").parentElement.hidden = false;
+}
 function setAuthMode(mode) {
   authMode = mode === "signup" ? "signup" : "signin";
+  authStep = "credentials";
+  pendingSignup = null;
   document.querySelectorAll(".tab").forEach((tab) =&gt; tab.classList.toggle("active", tab.dataset.mode === authMode));
+  hideOtpStep();
   $("nameField").hidden = authMode !== "signup";
   $("authPassword").autocomplete = authMode === "signup" ? "new-password" : "current-password";
   $("authSubmit").textContent = authMode === "signup" ? "إنشاء الحساب" : "دخول";
@@ -500,24 +580,53 @@ async function ensureCustomerProfile(user, name) {
 authForm.addEventListener("submit", async (event) =&gt; {
   event.preventDefault();
   if (!authClient) { setAuthMessage(authLoadError, "error"); return; }
-  const email = $("authEmail").value.trim();
-  const password = $("authPassword").value;
-  const name = $("authName").value.trim();
   const submit = $("authSubmit");
   submit.disabled = true;
-  setAuthMessage("جارٍ التنفيذ…");
   try {
-    if (authMode === "signup") {
-      if (!name) throw new Error("اكتب اسمك الكامل أولاً.");
-      await authClient.signUp.email({ email, password, name });
+    if (authStep === "otp") {
+      const otp = $("authOtp").value.trim();
+      if (!otp) { setAuthMessage("أدخل رمز التثبت.", "error"); return; }
+      setAuthMessage("جارٍ التحقق من الرمز…");
+      const verifyResult = await authClient.emailOtp.verifyEmail({ email: pendingSignup.email, otp });
+      if (verifyResult &amp;&amp; verifyResult.error) {
+        setAuthMessage("فشل التحقق: " + (verifyResult.error.message || String(verifyResult.error)), "error");
+        return;
+      }
+      setAuthMessage("تم التثبت، جارٍ تسجيل الدخول…");
+      const signInResult = await authClient.signIn.email({ email: pendingSignup.email, password: pendingSignup.password });
+      if (signInResult &amp;&amp; signInResult.error) {
+        setAuthMessage("فشل الدخول بعد التثبت: " + (signInResult.error.message || String(signInResult.error)), "error");
+        return;
+      }
       const user = await refreshAuthUI();
-      const profile = await ensureCustomerProfile(user, name);
-      if (!profile.ok) setAuthMessage("تم إنشاء الحساب، لكن: " + profile.error, "error");
-      else setAuthMessage(profile.existed ? "تم التسجيل، وملفك موجود مسبقاً." : "تم إنشاء الحساب والملف بنجاح.", "ok");
+      const profile = await ensureCustomerProfile(user, pendingSignup.name);
+      if (!profile.ok) setAuthMessage("تم التثبت والدخول، لكن: " + profile.error, "error");
+      else setAuthMessage(profile.existed ? "تم التثبت، وملفك موجود مسبقاً." : "تم إنشاء الحساب والملف بنجاح.", "ok");
       await loadAll();
-      if (profile.ok) closeAuth();
+      if (profile.ok) { pendingSignup = null; closeAuth(); }
+    } else if (authMode === "signup") {
+      const email = $("authEmail").value.trim();
+      const password = $("authPassword").value;
+      const name = $("authName").value.trim();
+      if (!name) { setAuthMessage("اكتب اسمك الكامل أولاً.", "error"); return; }
+      setAuthMessage("جارٍ إنشاء الحساب…");
+      const signUpResult = await authClient.signUp.email({ email, password, name });
+      if (signUpResult &amp;&amp; signUpResult.error) {
+        setAuthMessage("فشل التسجيل: " + (signUpResult.error.message || String(signUpResult.error)), "error");
+        return;
+      }
+      pendingSignup = { name, email, password };
+      showOtpStep();
+      setAuthMessage("تم إنشاء الحساب. أرسلنا رمز التثبت إلى بريدك. أدخله أدناه.", "ok");
     } else {
-      await authClient.signIn.email({ email, password });
+      const email = $("authEmail").value.trim();
+      const password = $("authPassword").value;
+      setAuthMessage("جارٍ الدخول…");
+      const signInResult = await authClient.signIn.email({ email, password });
+      if (signInResult &amp;&amp; signInResult.error) {
+        setAuthMessage("فشل الدخول: " + (signInResult.error.message || String(signInResult.error)), "error");
+        return;
+      }
       await refreshAuthUI();
       await loadAll();
       setAuthMessage("تم الدخول بنجاح.", "ok");
@@ -528,6 +637,25 @@ authForm.addEventListener("submit", async (event) =&gt; {
     setAuthMessage("تعذّر إتمام العملية: " + (error?.message || String(error)), "error");
   } finally {
     submit.disabled = false;
+  }
+});
+$("resendOtpBtn").addEventListener("click", async () =&gt; {
+  if (!authClient || !pendingSignup) return;
+  const btn = $("resendOtpBtn");
+  btn.disabled = true;
+  btn.textContent = "جارٍ الإرسال…";
+  try {
+    const result = await authClient.emailOtp.sendVerificationOtp({ email: pendingSignup.email, type: "email-verification" });
+    if (result &amp;&amp; result.error) {
+      setAuthMessage("فشل إعادة الإرسال: " + (result.error.message || String(result.error)), "error");
+    } else {
+      setAuthMessage("تم إرسال رمز التثبت مجدداً إلى بريدك.", "ok");
+    }
+  } catch (error) {
+    setAuthMessage("تعذّر إعادة الإرسال: " + (error?.message || String(error)), "error");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "إعادة إرسال رمز التثبت";
   }
 });
 $("authOpenBtn").addEventListener("click", () =&gt; openAuth("signin"));
