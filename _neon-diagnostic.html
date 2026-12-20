@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Neon Auth diagnostic</title></head>
+<body>
+<h1>Neon Auth diagnostic</h1>
+<pre id="out">Running…</pre>
+<script type="module">
+const out = document.getElementById("out");
+const AUTH_URL = "https://ep-withered-truth-bhnma4h1.neonauth.c-10.eu-central-1.aws.neon.tech/herfa/auth";
+const DATA_URL = "https://ep-withered-truth-bhnma4h1.apirest.c-10.eu-central-1.aws.neon.tech/herfa/rest/v1";
+const report = {};
+try {
+  const { createAuthClient } = await import("https://esm.sh/@neon/auth@0.9.0");
+  report.sdkLoaded = true;
+  const auth = createAuthClient(AUTH_URL, { allowAnonymous: true });
+  report.authMethods = Object.keys(auth).sort();
+  try {
+    const token = await auth.getJWTToken();
+    report.tokenPresent = Boolean(token);
+    report.tokenType = typeof token;
+    report.tokenLength = token ? token.length : 0;
+    if (token) {
+      const response = await fetch(DATA_URL + "/categories?select=id,name&is_active=eq.true&order=sort_order.asc", {
+        headers: { Accept: "application/json", Authorization: "Bearer " + token }
+      });
+      report.categoriesStatus = response.status;
+      report.categoriesCount = response.ok ? (await response.json()).length : null;
+      report.categoriesError = response.ok ? null : (await response.text()).slice(0,300);
+    }
+  } catch (error) {
+    report.tokenError = String(error && (error.message || error));
+  }
+  try {
+    const session = await auth.getSession();
+    report.sessionShape = session ? Object.keys(session).sort() : null;
+    report.sessionDataKeys = session && session.data ? Object.keys(session.data).sort() : null;
+  } catch (error) { report.sessionError = String(error && (error.message || error)); }
+} catch (error) {
+  report.sdkLoaded = false;
+  report.importError = String(error && (error.message || error));
+}
+out.textContent = JSON.stringify(report, null, 2);
+</script>
+</body></html>
