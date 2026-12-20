@@ -1,6 +1,4 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Neon Auth diagnostic</title></head>
-<body><h1>Neon Auth diagnostic</h1><pre id="out">Running…</pre>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Neon Auth diagnostic</title></head><body><h1>Neon Auth diagnostic</h1><pre id="out">Running…</pre>
 <script type="module">
 const out=document.getElementById("out");
 const AUTH_URL="https://ep-withered-truth-bhnma4h1.neonauth.c-10.eu-central-1.aws.neon.tech/herfa/auth";
@@ -8,20 +6,13 @@ const DATA_URL="https://ep-withered-truth-bhnma4h1.apirest.c-10.eu-central-1.aws
 const report={};
 try{
  const {createAuthClient}=await import("https://esm.sh/@neon/auth@0.9.0");
- report.sdkLoaded=true;
  const auth=createAuthClient(AUTH_URL,{allowAnonymous:true});
- report.methodTypes={token:typeof auth.token,getJWTToken:typeof auth.getJWTToken,getAnonymousToken:typeof auth.getAnonymousToken,getSession:typeof auth.getSession};
- try{
-  const token=await auth.token();
-  report.tokenMethodPresent=true;report.tokenPresent=Boolean(token);report.tokenType=typeof token;report.tokenLength=token?token.length:0;
-  if(token){
-   const res=await fetch(DATA_URL+"/categories?select=id,name&is_active=eq.true&order=sort_order.asc",{headers:{Accept:"application/json",Authorization:"Bearer "+token}});
-   report.categoriesStatus=res.status;report.categoriesCount=res.ok?(await res.json()).length:null;report.categoriesError=res.ok?null:(await res.text()).slice(0,250);
-  }
- }catch(e){report.tokenMethodError=String(e&& (e.message||e));}
- try{const token=await auth.getJWTToken();report.jwtTokenPresent=Boolean(token);report.jwtTokenLength=token?token.length:0;}catch(e){report.jwtTokenError=String(e&&(e.message||e));}
- try{const token=await auth.getAnonymousToken();report.anonymousTokenPresent=Boolean(token);report.anonymousTokenLength=token?token.length:0;}catch(e){report.anonymousTokenError=String(e&&(e.message||e));}
- try{const session=await auth.getSession();report.sessionShape=session?Object.keys(session).sort():null;report.sessionError=session&&session.error?String(session.error.message||session.error):null;}catch(e){report.sessionError=String(e&&(e.message||e));}
+ let token=null;
+ try{token=await auth.getAnonymousToken();report.anonymousTokenPresent=Boolean(token);report.anonymousTokenLength=token?token.length:0;report.anonymousTokenLooksJwt=typeof token==="string"&&token.split(".").length===3;}catch(e){report.anonymousTokenError=String(e&&(e.message||e));}
+ if(token){
+  try{const res=await fetch(DATA_URL+"/categories?select=id,name&is_active=eq.true&order=sort_order.asc",{headers:{Accept:"application/json",Authorization:"Bearer "+token}});report.categoriesStatus=res.status;if(res.ok){const rows=await res.json();report.categoriesCount=rows.length;report.categoryNames=rows.map(x=>x.name);}else report.categoriesError=(await res.text()).slice(0,300);}catch(e){report.categoriesFetchError=String(e&&(e.message||e));}
+ }
+ try{const res=await fetch(DATA_URL+"/public_services?select=id,title,provider_name,category_name&order=created_at.desc",{headers:{Accept:"application/json",Authorization:"Bearer "+token}});report.servicesStatus=res.status;if(res.ok)report.servicesCount=(await res.json()).length;else report.servicesError=(await res.text()).slice(0,300);}catch(e){report.servicesFetchError=String(e&&(e.message||e));}
 }catch(e){report.sdkLoaded=false;report.importError=String(e&&(e.message||e));}
 out.textContent=JSON.stringify(report,null,2);
 </script></body></html>
