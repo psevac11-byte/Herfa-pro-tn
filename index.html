@@ -291,7 +291,7 @@ section{padding:58px 0}
 <script type="module">
 const AUTH_BASE_URL = "https://ep-withered-truth-bhnma4h1.neonauth.c-10.eu-central-1.aws.neon.tech/herfa/auth";
 const DATA_API_URL = "https://ep-withered-truth-bhnma4h1.apirest.c-10.eu-central-1.aws.neon.tech/herfa/rest/v1";
-const CORS_HINT = "تحقّق من إعداد CORS في Neon: النطاق المسموح حالياً هو https://herfa-pro-tn.vercel.app فقط.";
+const CORS_HINT = "تحقّق من إعداد CORS في Neon وأن نطاق الموقع الحالي ضمن النطاقات المسموح بها.";
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -327,10 +327,16 @@ async function getSession() {
   if (!authClient) return null;
   try { return pickSession(await authClient.getSession()); } catch (error) { console.warn(error); return null; }
 }
-/* getJWTToken يعيد رمز المستخدم أو الرمز المجهول عند تفعيل allowAnonymous */
+/* رمز الجلسة للمستخدم المسجّل، ورمز مجهول للقراءة العامة */
 async function dataToken() {
   if (!authClient) return null;
-  try { return normalizeToken(await authClient.getJWTToken()); }
+  if (await getSession()) {
+    try {
+      const own = normalizeToken(await authClient.token());
+      if (own) return own;
+    } catch (error) { console.warn(error); }
+  }
+  try { return normalizeToken(await authClient.getAnonymousToken()); }
   catch (error) { console.warn(error); return null; }
 }
 
@@ -556,7 +562,7 @@ async function refreshAuthUI() {
 async function ensureCustomerProfile(user, name) {
   if (!user || !user.id) return { ok: false, error: "لا توجد جلسة مصادقة صالحة لإنشاء الملف." };
   let token = null;
-  try { token = normalizeToken(await authClient.getJWTToken()); } catch (error) { console.warn(error); }
+  try { token = normalizeToken(await authClient.token()); } catch (error) { console.warn(error); }
   if (!token) return { ok: false, error: "لا توجد جلسة مصادقة صالحة لإنشاء الملف." };
   let response;
   try {
